@@ -103,7 +103,7 @@ func _ready() -> void:
 	_refresh_highlights()
 	save_config()
 	# On-device diagnostics: proves WHICH build is running (logcat).
-	print("[TouchShortcuts] v1.1.1 running; grip=", _grip.size,
+	print("[TouchShortcuts] v1.1.2 running; grip=", _grip.size,
 			" pill=", (_grip.get_child(0).get_child(0) as Control).size,
 			" x=", _close_btn.get_global_rect(), " visible=", visible,
 			" at=", position)
@@ -612,7 +612,13 @@ func _load_config() -> void:
 ## user://extensions/Monitoring.ini and auto-disables anything listed there.
 ## While the panel is alive we politely erase just OUR entry (third-party
 ## entries are left untouched), so a rough exit can't hide the panel.
+## Pixelorama also holds the list in memory and writes it out again whenever
+## the next extension loads, so ask the app itself to drop our name first.
 func _clear_own_suspicion() -> void:
+	var handler := get_parent()
+	if handler != null and handler.has_method("clear_suspicion") \
+			and "TouchShortcuts.pck" in handler.get("damaged_extensions"):
+		handler.clear_suspicion("TouchShortcuts.pck")
 	var ini_path := "user://extensions/Monitoring.ini"
 	if not FileAccess.file_exists(ini_path):
 		return

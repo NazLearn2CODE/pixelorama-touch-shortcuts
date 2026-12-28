@@ -22,7 +22,7 @@ phones home; it reads/writes only Pixelorama's own app-private storage.
   (stored in Pixelorama's app-private `user://` storage — nothing leaves the
   device). While running, the panel also keeps itself out of Pixelorama's
   crash-suspicion list, so force-closing the app can't silently disable it
-  on the next boot.
+  on the next boot (from v1.1.2 this holds from the first moment after a start).
 
 Slot highlight: a slot with a cyan ring is the tool currently active.
 
@@ -55,7 +55,7 @@ Sources live in `extension/touch-shortcuts/` (outer repo). Pipeline:
 
 ```bash
 ./src/make_touch_extension.sh     # packs artifacts/build/TouchShortcuts.pck
-./src/smoke_touch_extension.sh    # 26-check suite on clean stock v1.2.4
+./src/smoke_touch_extension.sh    # 33-check suite on clean stock v1.2.4
 ```
 
 The smoke suite boots the REAL stock Pixelorama headless in an isolated fake
